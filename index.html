@@ -2301,7 +2301,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) { showToast("コードを作れませんでした"); }
   });
   $("btn-import-code").addEventListener("click", () => {
-    const raw = $("input-share-code").value.trim();
+    let raw = $("input-share-code").value.trim();
+    if (!raw.startsWith(SHARE_PREFIX) && raw.slice(0, SHARE_PREFIX.length).toUpperCase() === SHARE_PREFIX) raw = SHARE_PREFIX + raw.slice(SHARE_PREFIX.length);
     if (!raw.startsWith(SHARE_PREFIX)) { showToast(`共有コードではないようです（${SHARE_PREFIX} で始まります）`); return; }
     try {
       const data = JSON.parse(decodeURIComponent(escape(atob(raw.slice(SHARE_PREFIX.length)))));
