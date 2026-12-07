@@ -1660,6 +1660,11 @@
         </div>
         <p class="text-[11px] text-slate-500">教科書の文章をそのまま入れたデータは、自分用にとどめてください。</p>
       </div>
+      <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 space-y-2">
+        <div class="text-xs font-bold text-rose-900">3. 文章を全て消す</div>
+        <p class="text-xs text-slate-600">登録した文章と学習記録を全部削除します。元に戻せないので、先に「1. バックアップ」で保存しておくのがおすすめです。</p>
+        <button id="btn-delete-all" class="w-full py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors">文章を全て削除する</button>
+      </div>
     </div>
   </div>
 
@@ -2311,6 +2316,17 @@ document.addEventListener("DOMContentLoaded", () => {
       $("input-share-code").value = "";
       showToast(`取り込みました（新しく追加：${n}件）`);
     } catch (e) { showToast("共有コードを読み込めませんでした"); }
+  });
+
+  $("btn-delete-all").addEventListener("click", () => {
+    if (!state.passages.length) { showToast("文章がありません"); return; }
+    askConfirm("全ての文章を削除しますか？", `${state.passages.length}件の文章と、その学習記録が全部消えます。元に戻せません。`, () => {
+      state.passages = [];
+      state.queue = [];
+      saveState(); renderHome(); renderList();
+      $("share-modal").classList.add("hidden");
+      showToast("全ての文章を削除しました");
+    });
   });
 
   // ヘルプ・ダークモード
