@@ -49,6 +49,7 @@
     --color-rose-600: oklch(58.6% 0.253 17.585);
     --color-rose-700: oklch(51.4% 0.222 16.935);
     --color-rose-800: oklch(45.5% 0.188 13.697);
+    --color-rose-900: oklch(41% 0.159 10.272);
     --color-slate-50: oklch(98.4% 0.003 247.858);
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
@@ -81,6 +82,8 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -311,14 +314,23 @@
   .mt-1\.5 {
     margin-top: calc(var(--spacing) * 1.5);
   }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
+  .ml-0\.5 {
+    margin-left: calc(var(--spacing) * 0.5);
+  }
   .ml-1 {
     margin-left: var(--spacing);
+  }
+  .ml-1\.5 {
+    margin-left: calc(var(--spacing) * 1.5);
   }
   .ml-auto {
     margin-left: auto;
@@ -401,6 +413,9 @@
   .max-w-3xl {
     max-width: var(--container-3xl);
   }
+  .max-w-\[26px\] {
+    max-width: 26px;
+  }
   .max-w-\[46\%\] {
     max-width: 46%;
   }
@@ -445,11 +460,17 @@
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
   .flex-col {
     flex-direction: column;
   }
   .flex-wrap {
     flex-wrap: wrap;
+  }
+  .items-baseline {
+    align-items: baseline;
   }
   .items-center {
     align-items: center;
@@ -540,6 +561,10 @@
     border-top-left-radius: var(--radius-2xl);
     border-top-right-radius: var(--radius-2xl);
   }
+  .rounded-t-\[4px\] {
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -554,6 +579,9 @@
   }
   .border-amber-300 {
     border-color: var(--color-amber-300);
+  }
+  .border-rose-200 {
+    border-color: var(--color-rose-200);
   }
   .border-slate-200 {
     border-color: var(--color-slate-200);
@@ -603,6 +631,15 @@
   .bg-indigo-600 {
     background-color: var(--color-indigo-600);
   }
+  .bg-rose-50 {
+    background-color: var(--color-rose-50);
+  }
+  .bg-rose-50\/60 {
+    background-color: color-mix(in srgb, oklch(96.9% 0.015 12.422) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-50) 60%, transparent);
+    }
+  }
   .bg-rose-100 {
     background-color: var(--color-rose-100);
   }
@@ -638,6 +675,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-slate-950) 50%, transparent);
     }
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
   }
   .bg-teal-50\/50 {
     background-color: color-mix(in srgb, oklch(98.4% 0.014 180.72) 50%, transparent);
@@ -686,6 +726,9 @@
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
   }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -724,6 +767,9 @@
   }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
   }
   .py-1\.5 {
     padding-block: calc(var(--spacing) * 1.5);
@@ -774,6 +820,10 @@
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-6xl {
+    font-size: var(--text-6xl);
+    line-height: var(--tw-leading, var(--text-6xl--line-height));
   }
   .text-base {
     font-size: var(--text-base);
@@ -854,6 +904,9 @@
   }
   .text-rose-800 {
     color: var(--color-rose-800);
+  }
+  .text-rose-900 {
+    color: var(--color-rose-900);
   }
   .text-slate-200 {
     color: var(--color-slate-200);
@@ -983,6 +1036,9 @@
     }
     .hover\:bg-rose-50:hover {
       background-color: var(--color-rose-50);
+    }
+    .hover\:bg-rose-100:hover {
+      background-color: var(--color-rose-100);
     }
     .hover\:bg-rose-200:hover {
       background-color: var(--color-rose-200);
@@ -1388,7 +1444,10 @@
     body.dark-mode .bg-teal-50, body.dark-mode .bg-teal-50\/70 { background-color: rgba(19, 78, 74, 0.45) !important; }
     body.dark-mode .bg-rose-50, body.dark-mode .bg-rose-50\/70, body.dark-mode .bg-rose-50\/60 { background-color: rgba(136, 19, 55, 0.3) !important; }
     body.dark-mode .text-teal-950 { color: #ccfbf1 !important; }
-    body.dark-mode .text-rose-950 { color: #ffe4e6 !important; }
+    body.dark-mode .text-rose-950, body.dark-mode .text-rose-900 { color: #ffe4e6 !important; }
+    body.dark-mode .text-rose-600 { color: #fb7185 !important; }
+    body.dark-mode .border-rose-200 { border-color: #9f1239 !important; }
+    body.dark-mode .hover\:bg-rose-100:hover { background-color: rgba(136, 19, 55, 0.5) !important; }
     body.dark-mode .fc-rate-btn:hover, body.dark-mode .st-rate-btn:hover { filter: brightness(1.2); }
     body.dark-mode .hover\:bg-rose-200:hover { background-color: rgba(136, 19, 55, 0.6) !important; }
     body.dark-mode .hover\:bg-amber-200:hover { background-color: rgba(120, 53, 15, 0.65) !important; }
@@ -1483,6 +1542,14 @@
           <button id="home-empty-add" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">文章を追加する</button>
           <button id="home-empty-sample" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">サンプルで試す</button>
         </div>
+      </div>
+
+      <div id="home-today-card" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-slate-500">今日おわった数</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-0.5"><span id="home-today-done">0</span><span class="text-sm font-bold text-slate-500 ml-1">件</span></div>
+        </div>
+        <button id="btn-open-report" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-colors shrink-0">今日の記録を見せる</button>
       </div>
 
       <div id="home-stats" class="grid grid-cols-3 gap-3">
@@ -1669,6 +1736,47 @@
     </div>
   </div>
 
+  <!-- ==================== REPORT MODAL ==================== -->
+  <div id="report-modal" class="modal hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <div class="font-bold text-slate-900 text-base">今日の記録</div>
+          <div id="rp-date" class="text-xs text-slate-500 mt-0.5"></div>
+        </div>
+        <button id="report-modal-close" title="閉じる" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="text-center py-1">
+        <div class="text-xs font-semibold text-slate-500">今日おわった数</div>
+        <div class="text-6xl font-black tracking-tight text-slate-900 mt-1"><span id="rp-done">0</span><span class="text-xl font-bold text-slate-500 ml-1.5">件</span></div>
+        <div id="rp-due" class="text-xs text-slate-600 mt-2"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl bg-teal-50 p-2.5">
+          <div class="text-[11px] font-semibold text-teal-900">完璧</div>
+          <div class="text-lg font-extrabold text-teal-900"><span id="rp-good">0</span><span class="text-xs font-bold ml-0.5">件</span></div>
+        </div>
+        <div class="rounded-xl bg-amber-100 p-2.5">
+          <div class="text-[11px] font-semibold text-amber-900">あと少し</div>
+          <div class="text-lg font-extrabold text-amber-900"><span id="rp-hard">0</span><span class="text-xs font-bold ml-0.5">件</span></div>
+        </div>
+        <div class="rounded-xl bg-rose-100 p-2.5">
+          <div class="text-[11px] font-semibold text-rose-800">やり直し</div>
+          <div class="text-lg font-extrabold text-rose-800"><span id="rp-again">0</span><span class="text-xs font-bold ml-0.5">回</span></div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
+        <div class="flex items-baseline justify-between">
+          <div class="text-xs font-bold text-slate-800">この7日間</div>
+          <div class="text-xs text-slate-500">合計 <span id="rp-week-total" class="font-bold text-slate-700">0</span> 件</div>
+        </div>
+        <div id="rp-week" class="grid grid-cols-7 gap-1.5 items-end"></div>
+      </div>
+      <button id="rp-copy" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">文章でコピーする</button>
+      <p class="text-[11px] text-slate-500 text-center">「おわった数」は、あと少し・完璧をつけた文章の数です。文章の中身は入りません。</p>
+    </div>
+  </div>
+
   <!-- ==================== HELP MODAL ==================== -->
   <div id="help-modal" class="modal hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
@@ -1681,6 +1789,7 @@
         <p><span class="font-bold text-slate-900">2. 覚える：</span>赤い所を思い出してからタップでめくり、「苦手・あと少し・完璧」で評価します。</p>
         <p><span class="font-bold text-slate-900">3. 復習の間隔：</span>「完璧」が続くと 1日 → 3日 → 7日 → 14日 → 30日 → 60日 と間隔が延びます。「あと少し」は翌日、「苦手」はその場でもう一度出ます。</p>
         <p><span class="font-bold text-slate-900">隠す量：</span>「選んだ語」で覚えたら「多め」、最後は「全文」で、文ごとに丸ごと言えるか確かめられます。</p>
+        <p><span class="font-bold text-slate-900">今日の記録：</span>ホームの「今日の記録を見せる」で、今日おわった数とこの7日間の数が出ます。そのまま見せるか、文章でコピーして送れます。</p>
         <p class="text-xs text-slate-500 border-t border-slate-200 pt-2.5">データはこのブラウザの中だけに保存されます。ときどき「バックアップ」で保存しておくと安心です。</p>
       </div>
     </div>
@@ -1718,6 +1827,7 @@ const SAMPLE_PASSAGES = [
 let state = {
   passages: [],        // { id, group, title, text, blanks:[[start,end],...], box, due, seen, last }
   settings: { darkMode: false, examDate: "", level: "picked", source: "due", group: "ALL" },
+  log: {},             // 日ごとの記録 { "2026-12-10": { good, hard, again } }
   activeTab: "home",
   // 学習セッション
   queue: [], qIndex: 0, revealedAll: false, sessionDone: 0,
@@ -1781,6 +1891,19 @@ function sanitizeBlanks(blanks, len) {
   });
   return maskToBlanks(mask);
 }
+const LOG_DAYS = 60; // 記録を残しておく日数
+function sanitizeLog(raw) {
+  const out = {}, oldest = todayStr(-LOG_DAYS), num = v => Math.max(0, Math.min(99999, Math.floor(Number(v)) || 0));
+  if (!raw || typeof raw !== "object") return out;
+  Object.keys(raw).slice(0, 400).forEach(d => {
+    const r = raw[d];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < oldest || !r || typeof r !== "object") return;
+    const e = { good: num(r.good), hard: num(r.hard), again: num(r.again) };
+    if (e.good + e.hard + e.again > 0) out[d] = e;
+  });
+  return out;
+}
+function dayLog(d) { return state.log[d] || { good: 0, hard: 0, again: 0 }; }
 function sanitizePassage(p, keepProgress) {
   if (!p || typeof p !== "object") return null;
   const text = str(p.text, MAX_TEXT).replace(/\r\n?/g, "\n");
@@ -1807,6 +1930,7 @@ function loadState() {
     if (!raw) return;
     const saved = JSON.parse(raw);
     if (Array.isArray(saved.passages)) state.passages = saved.passages.map(p => sanitizePassage(p, true)).filter(Boolean);
+    state.log = sanitizeLog(saved.log);
     const s = saved.settings || {};
     if (typeof s.darkMode === "boolean") state.settings.darkMode = s.darkMode;
     if (/^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) state.settings.examDate = s.examDate;
@@ -1816,7 +1940,7 @@ function loadState() {
 }
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, passages: state.passages, settings: state.settings }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, passages: state.passages, settings: state.settings, log: state.log }));
   } catch (e) { showToast("保存できませんでした。ブラウザの空き容量を確認してください"); }
 }
 
@@ -1954,6 +2078,9 @@ function renderHome() {
   $("home-empty").classList.toggle("hidden", total > 0);
   $("home-stats").classList.toggle("hidden", total === 0);
   $("home-groups-card").classList.toggle("hidden", total === 0);
+  const t = dayLog(todayStr());
+  $("home-today-done").textContent = t.good + t.hard;
+  $("home-today-card").classList.toggle("hidden", total === 0 && !Object.keys(state.log).length);
 
   const grid = $("home-group-grid");
   grid.innerHTML = "";
@@ -1981,6 +2108,55 @@ function renderHome() {
     grid.appendChild(btn);
   });
   updateCountdownUI();
+}
+
+// ==================== 今日の記録 ====================
+const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+function reportData() {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const key = todayStr(-i), r = dayLog(key), d = new Date(key + "T00:00:00");
+    days.push({ key, done: r.good + r.hard, label: WEEKDAYS[d.getDay()], md: `${d.getMonth() + 1}/${d.getDate()}` });
+  }
+  const now = new Date(), t = dayLog(todayStr());
+  return {
+    dateText: `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日（${WEEKDAYS[now.getDay()]}）`,
+    good: t.good, hard: t.hard, again: t.again, done: t.good + t.hard,
+    dueLeft: state.passages.filter(isDue).length, total: state.passages.length,
+    days, weekTotal: days.reduce((a, d) => a + d.done, 0)
+  };
+}
+function dueText(r) {
+  if (!r.total) return "";
+  return r.dueLeft ? `今日の復習は あと ${r.dueLeft}件 残っています` : "今日の復習は全部おわりました";
+}
+function renderReport() {
+  const r = reportData();
+  $("rp-date").textContent = r.dateText;
+  $("rp-done").textContent = r.done;
+  $("rp-good").textContent = r.good; $("rp-hard").textContent = r.hard; $("rp-again").textContent = r.again;
+  $("rp-due").textContent = dueText(r);
+  $("rp-week-total").textContent = r.weekTotal;
+  const max = Math.max(1, ...r.days.map(d => d.done)), box = $("rp-week");
+  box.innerHTML = "";
+  r.days.forEach((d, i) => {
+    const today = i === r.days.length - 1, h = d.done ? Math.max(4, Math.round((d.done / max) * 56)) : 2;
+    const col = document.createElement("div");
+    col.className = "flex flex-col items-center gap-1";
+    col.title = `${d.md}（${d.label}） ${d.done}件`;
+    col.innerHTML = `
+      <div class="text-[11px] font-bold ${d.done ? "text-slate-700" : "text-slate-400"}">${d.done}</div>
+      <div class="w-full flex items-end justify-center" style="height:56px"><div class="w-full max-w-[26px] rounded-t-[4px] ${d.done ? "bg-teal-500" : "bg-slate-200"}" style="height:${h}px"></div></div>
+      <div class="text-[11px] ${today ? "font-extrabold text-slate-900" : "text-slate-500"}">${today ? "今日" : d.label}</div>`;
+    box.appendChild(col);
+  });
+}
+function reportText() {
+  const r = reportData();
+  const lines = [`【本文暗記マスター】${r.dateText}`, `今日おわった数：${r.done}件`, `（完璧 ${r.good}件・あと少し ${r.hard}件・やり直し ${r.again}回）`];
+  if (dueText(r)) lines.push(dueText(r));
+  lines.push(`この7日間の合計：${r.weekTotal}件`);
+  return lines.join("\n");
 }
 
 // ==================== 覚える ====================
@@ -2062,6 +2238,8 @@ function rateCurrent(rating) {
   if (rating === "good") { p.box = Math.min(p.box + 1, BOX_DAYS.length - 1); p.due = todayStr(BOX_DAYS[p.box]); }
   else if (rating === "hard") { p.box = Math.max(1, p.box); p.due = todayStr(1); }
   else { p.box = 0; p.due = todayStr(); state.queue.push(p.id); } // 苦手：この回の最後にもう一度
+  const today = todayStr(), rec = dayLog(today);
+  rec[rating] += 1; state.log[today] = rec; state.log = sanitizeLog(state.log);
   saveState();
   const msg = rating === "good" ? `次は ${BOX_DAYS[p.box]}日後に出します` : rating === "hard" ? "明日もう一度出します" : "あとでもう一度出します";
   showToast(msg);
@@ -2220,6 +2398,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const n = mergePassages(SAMPLE_PASSAGES.map(p => ({ ...p, blanks: maskToBlanks(autoMask(p.text)) })), false);
     showToast(n ? "サンプルを入れました" : "サンプルはもう入っています");
   });
+  $("btn-open-report").addEventListener("click", () => { renderReport(); $("report-modal").classList.remove("hidden"); });
+  $("report-modal-close").addEventListener("click", () => $("report-modal").classList.add("hidden"));
+  $("rp-copy").addEventListener("click", () => copyTextSafe(reportText()).then(() => showToast("記録をコピーしました。LINEなどに貼れます")));
   $("home-exam-date").addEventListener("change", e => { state.settings.examDate = e.target.value; saveState(); updateCountdownUI(); showToast("テスト日を保存しました"); });
 
   // 覚える
@@ -2286,7 +2467,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btn-open-share").addEventListener("click", () => { fillGroupSelects(); $("share-modal").classList.remove("hidden"); });
   $("share-modal-close").addEventListener("click", () => $("share-modal").classList.add("hidden"));
   $("btn-export-all").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ app: "honbun", v: 1, passages: state.passages, settings: { examDate: state.settings.examDate } }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ app: "honbun", v: 1, passages: state.passages, settings: { examDate: state.settings.examDate }, log: state.log }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = `honbun_backup_${todayStr()}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
@@ -2301,6 +2482,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const data = JSON.parse(reader.result);
         if (!data || typeof data !== "object" || !Array.isArray(data.passages)) throw new Error("bad file");
         const n = mergePassages(data.passages, true);
+        // 記録は、日ごとに多いほうを残す（同じファイルを2回読み込んでも増えない）
+        const inLog = sanitizeLog(data.log);
+        Object.keys(inLog).forEach(d => { const a = dayLog(d), b = inLog[d]; state.log[d] = { good: Math.max(a.good, b.good), hard: Math.max(a.hard, b.hard), again: Math.max(a.again, b.again) }; });
+        saveState(); if (state.activeTab === "home") renderHome();
         if (!state.settings.examDate && data.settings && /^\d{4}-\d{2}-\d{2}$/.test(data.settings.examDate)) { state.settings.examDate = data.settings.examDate; saveState(); }
         showToast(`読み込みました（新しく追加：${n}件）`);
       } catch (err) { showToast("このファイルは読み込めませんでした"); }
@@ -2351,13 +2536,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 小窓の外側をタップで閉じる（入力中の編集画面は閉じない）
-  ["share-modal", "help-modal"].forEach(id => $(id).addEventListener("click", e => { if (e.target === $(id)) $(id).classList.add("hidden"); }));
+  ["share-modal", "help-modal", "report-modal"].forEach(id => $(id).addEventListener("click", e => { if (e.target === $(id)) $(id).classList.add("hidden"); }));
 
   // キーボード
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
       if (!$("confirm-modal").classList.contains("hidden")) { confirmAction = null; $("confirm-modal").classList.add("hidden"); return; }
-      ["share-modal", "help-modal"].forEach(id => $(id).classList.add("hidden"));
+      ["share-modal", "help-modal", "report-modal"].forEach(id => $(id).classList.add("hidden"));
       if (!typing()) $("edit-modal").classList.add("hidden");
       return;
     }
