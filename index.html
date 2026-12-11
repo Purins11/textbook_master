@@ -508,6 +508,11 @@
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
   :where(.space-y-2 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
@@ -886,6 +891,9 @@
   .tracking-tight {
     --tw-tracking: var(--tracking-tight);
     letter-spacing: var(--tracking-tight);
+  }
+  .break-words {
+    overflow-wrap: break-word;
   }
   .whitespace-nowrap {
     white-space: nowrap;
@@ -1765,6 +1773,10 @@
           <div class="text-lg font-extrabold text-rose-800"><span id="rp-again">0</span><span class="text-xs font-bold ml-0.5">回</span></div>
         </div>
       </div>
+      <div id="rp-groups-card" class="hidden rounded-xl border border-slate-200 p-3.5 space-y-2">
+        <div class="text-xs font-bold text-slate-800">章ごと</div>
+        <div id="rp-groups" class="space-y-1.5"></div>
+      </div>
       <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
         <div class="flex items-baseline justify-between">
           <div class="text-xs font-bold text-slate-800">この7日間</div>
@@ -1773,7 +1785,7 @@
         <div id="rp-week" class="grid grid-cols-7 gap-1.5 items-end"></div>
       </div>
       <button id="rp-copy" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">文章でコピーする</button>
-      <p class="text-[11px] text-slate-500 text-center">「おわった数」は、あと少し・完璧をつけた文章の数です。文章の中身は入りません。</p>
+      <p class="text-[11px] text-slate-500 text-center">「おわった数」は、あと少し・完璧をつけた文章の数です。入るのは章の名前と数だけで、文章の中身は入りません。</p>
     </div>
   </div>
 
@@ -1898,12 +1910,16 @@ function sanitizeLog(raw) {
   Object.keys(raw).slice(0, 400).forEach(d => {
     const r = raw[d];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < oldest || !r || typeof r !== "object") return;
-    const e = { good: num(r.good), hard: num(r.hard), again: num(r.again) };
+    const e = { good: num(r.good), hard: num(r.hard), again: num(r.again), g: {} };
+    if (r.g && typeof r.g === "object") Object.keys(r.g).slice(0, 60).forEach(k => {
+      const name = String(k).slice(0, 40), n = num(r.g[k]);
+      if (name && n > 0) e.g[name] = n;
+    });
     if (e.good + e.hard + e.again > 0) out[d] = e;
   });
   return out;
 }
-function dayLog(d) { return state.log[d] || { good: 0, hard: 0, again: 0 }; }
+function dayLog(d) { return state.log[d] || { good: 0, hard: 0, again: 0, g: {} }; }
 function sanitizePassage(p, keepProgress) {
   if (!p || typeof p !== "object") return null;
   const text = str(p.text, MAX_TEXT).replace(/\r\n?/g, "\n");
@@ -2122,9 +2138,17 @@ function reportData() {
   return {
     dateText: `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日（${WEEKDAYS[now.getDay()]}）`,
     good: t.good, hard: t.hard, again: t.again, done: t.good + t.hard,
+    groups: groupBreakdown(t),
     dueLeft: state.passages.filter(isDue).length, total: state.passages.length,
     days, weekTotal: days.reduce((a, d) => a + d.done, 0)
   };
+}
+// 章ごとの内訳（多い順）。章の記録がない分（この機能が入る前の分）は最後に1行でまとめる
+function groupBreakdown(t) {
+  const rows = Object.keys(t.g).map(name => ({ name, n: t.g[name] })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "ja"));
+  const rest = t.good + t.hard - rows.reduce((a, x) => a + x.n, 0);
+  if (rest > 0 && rows.length) rows.push({ name: "更新前の分（章の記録なし）", n: rest, rest: true });
+  return rows;
 }
 function dueText(r) {
   if (!r.total) return "";
@@ -2137,6 +2161,20 @@ function renderReport() {
   $("rp-good").textContent = r.good; $("rp-hard").textContent = r.hard; $("rp-again").textContent = r.again;
   $("rp-due").textContent = dueText(r);
   $("rp-week-total").textContent = r.weekTotal;
+  const gbox = $("rp-groups");
+  gbox.innerHTML = "";
+  $("rp-groups-card").classList.toggle("hidden", !r.groups.length);
+  r.groups.forEach(x => {
+    const row = document.createElement("div");
+    row.className = "flex items-baseline justify-between gap-3 text-sm";
+    const name = document.createElement("span");
+    name.className = (x.rest ? "text-slate-500" : "text-slate-800 font-semibold") + " min-w-0 break-words";
+    name.textContent = x.name;
+    const num = document.createElement("span");
+    num.className = "shrink-0 font-extrabold text-slate-900";
+    num.textContent = `${x.n}件`;
+    row.append(name, num); gbox.appendChild(row);
+  });
   const max = Math.max(1, ...r.days.map(d => d.done)), box = $("rp-week");
   box.innerHTML = "";
   r.days.forEach((d, i) => {
@@ -2154,6 +2192,7 @@ function renderReport() {
 function reportText() {
   const r = reportData();
   const lines = [`【本文暗記マスター】${r.dateText}`, `今日おわった数：${r.done}件`, `（完璧 ${r.good}件・あと少し ${r.hard}件・やり直し ${r.again}回）`];
+  r.groups.forEach(x => lines.push(`・${x.name}：${x.n}件`));
   if (dueText(r)) lines.push(dueText(r));
   lines.push(`この7日間の合計：${r.weekTotal}件`);
   return lines.join("\n");
@@ -2239,7 +2278,9 @@ function rateCurrent(rating) {
   else if (rating === "hard") { p.box = Math.max(1, p.box); p.due = todayStr(1); }
   else { p.box = 0; p.due = todayStr(); state.queue.push(p.id); } // 苦手：この回の最後にもう一度
   const today = todayStr(), rec = dayLog(today);
-  rec[rating] += 1; state.log[today] = rec; state.log = sanitizeLog(state.log);
+  rec[rating] += 1;
+  if (rating !== "again") { const g = groupOf(p); rec.g[g] = (rec.g[g] || 0) + 1; } // 章ごとの「おわった数」
+  state.log[today] = rec; state.log = sanitizeLog(state.log);
   saveState();
   const msg = rating === "good" ? `次は ${BOX_DAYS[p.box]}日後に出します` : rating === "hard" ? "明日もう一度出します" : "あとでもう一度出します";
   showToast(msg);
@@ -2484,7 +2525,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const n = mergePassages(data.passages, true);
         // 記録は、日ごとに多いほうを残す（同じファイルを2回読み込んでも増えない）
         const inLog = sanitizeLog(data.log);
-        Object.keys(inLog).forEach(d => { const a = dayLog(d), b = inLog[d]; state.log[d] = { good: Math.max(a.good, b.good), hard: Math.max(a.hard, b.hard), again: Math.max(a.again, b.again) }; });
+        Object.keys(inLog).forEach(d => { const a = dayLog(d), b = inLog[d]; const g = Object.assign({}, a.g); Object.keys(b.g).forEach(k => { g[k] = Math.max(g[k] || 0, b.g[k]); }); state.log[d] = { good: Math.max(a.good, b.good), hard: Math.max(a.hard, b.hard), again: Math.max(a.again, b.again), g }; });
         saveState(); if (state.activeTab === "home") renderHome();
         if (!state.settings.examDate && data.settings && /^\d{4}-\d{2}-\d{2}$/.test(data.settings.examDate)) { state.settings.examDate = data.settings.examDate; saveState(); }
         showToast(`読み込みました（新しく追加：${n}件）`);
